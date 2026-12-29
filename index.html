@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#182b25">
+<meta name="description" content="A personal 2027 tracker for faith, character, fatherhood, leadership, relationships, finances and purpose.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>2027 Personal Development</title>
+<style>
+:root{color-scheme:light dark;--bg:#101a17;--card:#192722;--panel:#22332c;--text:#f2f5f2;--muted:#aebdb4;--line:#35483f;--accent:#78b99a;--accentText:#102219}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+header{padding:22px 18px 16px;background:linear-gradient(145deg,#1c352b,#17231e);border-bottom:1px solid var(--line)}
+.kicker{font-size:11px;letter-spacing:1.7px;color:#b6d6c4;font-weight:700}.hero-title{font-size:24px;font-weight:800;margin:6px 0}.sub{color:var(--muted);font-size:13px}
+.hero-row{display:flex;justify-content:space-between;align-items:end;margin-top:18px}.big{font-size:30px;font-weight:800}.bar{height:8px;border-radius:20px;background:var(--line);overflow:hidden;margin-top:9px}.bar span{height:100%;display:block;background:var(--accent);border-radius:20px}
+main{max-width:760px;margin:auto;padding:12px}.tabs{display:flex;overflow:auto;gap:7px;padding:4px 0 12px;position:sticky;top:0;background:var(--bg);z-index:5}.tab{white-space:nowrap;border:1px solid var(--line);border-radius:24px;padding:9px 13px;background:var(--card);color:var(--text);font-size:13px}.tab.active{background:var(--accent);color:var(--accentText);border-color:var(--accent);font-weight:800}
+section{display:none}section.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:12px}.card h2{font-size:17px;margin:0 0 7px}.muted{color:var(--muted);font-size:12px;line-height:1.5}
+input,textarea,select,button{font:inherit}input[type=date],input[type=text],textarea,select{width:100%;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;margin-top:5px}textarea{min-height:76px;resize:vertical}input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex-shrink:0}
+label{display:block}.habit{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.habit:last-child{border:0}.habit div{flex:1}.habit strong{display:block;font-size:14px}.habit small{color:var(--muted)}
+.btn{border:0;border-radius:10px;padding:11px 14px;background:var(--accent);color:var(--accentText);font-weight:800}.btn.secondary{background:var(--panel);color:var(--text);border:1px solid var(--line)}.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pill{display:inline-block;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:5px 9px;font-size:11px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}.stat strong{font-size:24px;display:block;margin-top:4px}
+.months{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}.month{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:10px 4px}.month.active{border-color:var(--accent);background:#294538}
+.reading{background:var(--panel);border-radius:10px;padding:11px;margin-top:8px;display:flex;gap:9px;align-items:center}.reading .readname{flex:1}.goal{padding:13px 0;border-bottom:1px solid var(--line)}.goal:last-child{border:0}.goal-title{font-weight:650;line-height:1.4}.range{width:100%;accent-color:var(--accent);margin:10px 0}
+.notice{background:var(--panel);padding:11px;border-radius:9px;color:var(--muted);font-size:12px;line-height:1.5}.foot{color:var(--muted);font-size:11px;line-height:1.5;padding:8px 3px}
+@media(min-width:650px){header{padding-left:max(22px,calc((100vw - 760px)/2 + 18px));padding-right:max(22px,calc((100vw - 760px)/2 + 18px))}}
+</style>
+</head>
+<body>
+<header>
+ <div class="kicker">THE YEAR OF INTENTIONAL GROWTH</div>
+ <div class="hero-title">2027 Personal Development</div>
+ <div class="sub">Faith · Character · Fatherhood · Leadership · Purpose</div>
+ <div class="hero-row"><div><div class="muted">YEARLY PROGRESS</div><div class="big" id="heroPct">0%</div></div><div style="text-align:right"><div class="muted">TODAY</div><strong id="todayLabel"></strong></div></div>
+ <div class="bar"><span id="heroBar" style="width:0%"></span></div>
+</header>
+<main>
+<nav class="tabs">
+ <button class="tab active" data-tab="today">Today</button><button class="tab" data-tab="bible">Bible Plan</button><button class="tab" data-tab="goals">Goals</button><button class="tab" data-tab="review">Weekly Review</button><button class="tab" data-tab="dashboard">Dashboard</button>
+</nav>
+<section id="today" class="active">
+ <div class="card">
+  <h2>Daily check-in</h2><div class="muted">Track your daily commitments.</div>
+  <label class="muted" for="dayPicker" style="margin-top:12px">Choose date</label><input id="dayPicker" type="date" min="2027-01-01" max="2027-12-31">
+  <div style="display:flex;justify-content:space-between;margin-top:14px"><strong>Daily habits</strong><span class="muted" id="dayCount">0 of 7 complete</span></div><div class="bar"><span id="dayBar" style="width:0%"></span></div>
+  <div id="habits"></div>
+ </div>
+ <div class="card"><h2>Today's Bible reading</h2><div id="todayReading" class="notice"></div><div class="btnrow"><button class="btn secondary" onclick="showTab('bible')">Open Bible plan</button></div></div>
+ <div class="card"><h2>Daily reflection</h2><div class="muted">Capture what you learn and how you will live it.</div>
+  <label class="muted" for="refGod">What does today's passage teach me about God?</label><textarea id="refGod" data-note="god" placeholder="Write your thoughts..."></textarea>
+  <label class="muted" for="refLesson" style="margin-top:9px">What does it teach me about faith, character or manhood?</label><textarea id="refLesson" data-note="lesson" placeholder="What stood out?"></textarea>
+  <label class="muted" for="refAction" style="margin-top:9px">How will I apply this to family, work or relationships today?</label><textarea id="refAction" data-note="action" placeholder="One specific action..."></textarea>
+  <div class="notice" style="margin-top:9px">Entries save automatically on this device.</div>
+ </div>
+ <div class="card"><h2>Prayer framework</h2><div class="grid2"><span class="pill">1. Gratitude</span><span class="pill">2. Guidance</span><span class="pill">3. Character</span><span class="pill">4. Family</span><span class="pill">5. Purpose</span><span class="pill">6. Accountability</span></div></div>
+</section>
+<section id="bible">
+ <div class="card"><h2>2027 Bible reading calendar</h2><div class="muted">A curated chapter-a-day foundation, not a cover-to-cover plan.</div><div id="months" class="months"></div><div id="monthReadings" style="margin-top:13px"></div></div>
+ <div class="card"><h2>Reading rhythm</h2><div class="muted">Read the assigned chapter, identify what it reveals about God, write down one principle, and pray about applying it. If you miss a day, continue where you left off.</div></div>
+</section>
+<section id="goals">
+ <div class="card"><h2>Quarterly goals</h2><div class="muted">Update each goal's progress as you work toward it.</div><div id="quarterGoals"></div></div>
+ <div class="card"><h2>Seven areas of growth</h2><div class="muted">Rate your current progress from 1 to 10 as the year develops.</div><div id="areas"></div></div>
+</section>
+<section id="review">
+ <div class="card"><h2>Sunday accountability review</h2><div class="muted">Set aside 30 minutes to reflect and plan the coming week.</div>
+  <label class="muted" for="reviewDate" style="margin-top:10px">Week ending</label><input id="reviewDate" type="date" min="2027-01-01" max="2027-12-31">
+  <div id="weekTotals" class="notice" style="margin-top:10px"></div>
+  <label class="muted" for="rWin" style="margin-top:10px">What went well this week?</label><textarea id="rWin" data-review="win"></textarea>
+  <label class="muted" for="rChallenge" style="margin-top:9px">Where did I fall short? What got in the way?</label><textarea id="rChallenge" data-review="challenge"></textarea>
+  <label class="muted" for="rFamily" style="margin-top:9px">How did I show up for my family?</label><textarea id="rFamily" data-review="family"></textarea>
+  <label class="muted" for="rFaith" style="margin-top:9px">What did I learn about faith and character?</label><textarea id="rFaith" data-review="faith"></textarea>
+  <label class="muted" for="rNext" style="margin-top:9px">What are my three priorities for next week?</label><textarea id="rNext" data-review="next" placeholder="1.&#10;2.&#10;3."></textarea>
+  <div class="btnrow"><button class="btn" id="saveReview">Save weekly review</button></div><div class="muted" id="reviewSaved" style="margin-top:8px"></div>
+ </div>
+ <div class="card"><h2>Weekly scorecard targets</h2><div class="habit">📖 <div><strong>Bible reading</strong><small>7 days</small></div></div><div class="habit">🙏 <div><strong>Prayer</strong><small>7 days</small></div></div><div class="habit">✍️ <div><strong>Journaling</strong><small>5 days</small></div></div><div class="habit">💪 <div><strong>Physical training</strong><small>5 sessions</small></div></div><div class="habit">❤️ <div><strong>Intentional family time</strong><small>1+ activity</small></div></div><div class="habit">🗓️ <div><strong>Weekly review</strong><small>1 session</small></div></div></div>
+</section>
+<section id="dashboard">
+ <div class="card"><h2>Progress at a glance</h2><div class="grid2"><div class="stat"><div class="muted">Habit completion</div><strong id="statHabit">0%</strong></div><div class="stat"><div class="muted">Days tracked</div><strong id="statDays">0</strong></div><div class="stat"><div class="muted">Goal progress</div><strong id="statGoals">0%</strong></div><div class="stat"><div class="muted">Weekly reviews</div><strong id="statReviews">0</strong></div></div></div>
+ <div class="card"><h2>Monthly habit consistency</h2><div id="monthly"></div></div>
+ <div class="card"><h2>Growth area ratings</h2><div id="areaBars"></div></div>
+ <div class="card"><h2>Year-end reflection</h2><label class="muted" for="endProud">What am I most proud of?</label><textarea id="endProud" data-end="proud"></textarea><label class="muted" for="endWork" style="margin-top:9px">What needs more work?</label><textarea id="endWork" data-end="work"></textarea><label class="muted" for="endVision" style="margin-top:9px">What kind of man do I want to become in 2028?</label><textarea id="endVision" data-end="vision"></textarea></div>
+ <div class="card"><h2>Backup and restore</h2><div class="muted">Your data is stored in this browser on this device. Export a backup regularly. Import it if you move browsers or devices.</div><div class="btnrow"><button class="btn" id="export">Export backup</button><button class="btn secondary" id="import">Import backup</button><input id="importFile" type="file" accept="application/json" hidden></div><div class="muted" id="backupStatus" style="margin-top:8px"></div></div>
+</section>
+<div class="foot">Personal 2027 growth tracker. Data remains in this browser's local storage. It is not synced to an account or server. Export backups regularly; clearing browser data may erase your progress.</div>
+</main>
+<script>
+const KEY='personal-development-2027-v1';
+const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const raw=[['Mark 1-16','James 1-5','Proverbs 1-10'],['Luke 1-24','Psalms 1-4'],['Acts 1-28','Psalms 5-7'],['Genesis 1-30'],['Genesis 31-50','Exodus 1-11'],['Exodus 12-40','Deuteronomy 1'],['Deuteronomy 2-32'],['Deuteronomy 33-34','Joshua 1-24','Judges 1-5'],['Judges 6-21','Ruth 1-4','1 Samuel 1-11'],['1 Samuel 12-31','2 Samuel 1-11'],['2 Samuel 12-24','1 Kings 1-18'],['1 Kings 19-22','Proverbs 11-31','Ecclesiastes 1-6']];
+function expand(a){let out=[];a.forEach(s=>{let m=s.match(/^(.*?) (\d+)-(\d+)$/);if(m){for(let i=+m[2];i<=+m[3];i++)out.push(m[1]+' '+i)}else out.push(s)});return out}
+const plan=raw.map(expand);
+const habits=[['bible','Bible reading','Read the assigned chapter'],['prayer','Prayer','Spend intentional time in prayer'],['journal','Journaling','Reflect and write'],['wake','6:30 AM wake-up','Get up at the planned time'],['sleep','10:15 PM lights out','Follow the evening shutdown routine'],['training','Physical training','Workout, cardio or intentional recovery'],['family','Intentional family time','Be present and engaged']];
+const quarters=[['Q1 · Foundation & Ownership','January – March',['Establish daily Bible, prayer and journaling habits (80%+ consistency)','Identify three personal weaknesses to work on','Hold a weekly accountability review','Complete 10 intentional father-child activities']],['Q2 · Character','April – June',['Record 12 examples of choosing a better response under pressure','Complete 12 meaningful relationship activities','Maintain strength training 3x and cardio 2x weekly','Reach 80% workout consistency']],['Q3 · Leadership','July – September',['Complete 12 intentional family activities','Have three feedback conversations with family or trusted people','Develop one leadership skill and mentor another person','Complete three financial reviews and write a financial plan']],['Q4 · Purpose','October – December',['Write a personal mission statement and five-year vision','Have six meaningful brotherhood or accountability conversations','Complete an honest annual review','Build the 2028 personal development plan']]];
+const areas=['Faith','Character','Fatherhood & Family','Leadership','Relationships & Brotherhood','Finances','Purpose'];
+let state={days:{},goals:{},reviews:{},end:{}};
+try{state={...state,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const $=id=>document.getElementById(id);
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){$('backupStatus').textContent='Storage unavailable or full. Please export a backup.'}}
+function keyDate(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function valid(k){return /^\d{4}-\d{2}-\d{2}$/.test(k)&&k>='2027-01-01'&&k<='2027-12-31'}
+function currentKey(){return valid($('dayPicker').value)?$('dayPicker').value:'2027-01-01'}
+function day(k){return state.days[k]||(state.days[k]={checks:{},notes:{}})}
+function pct(a,b){return b?Math.round(a/b*100):0}
+function setbar(id,p){$(id).style.width=Math.min(100,p)+'%'}
+function reading(k){let d=new Date(k+'T12:00:00'),a=plan[d.getMonth()];return a[Math.min(d.getDate()-1,a.length-1)]||'No reading assigned'}
+function showTab(t){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('active',s.id===t));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));if(t==='dashboard')dashboard();if(t==='goals')renderGoals();if(t==='review')loadReview()}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+window.showTab=showTab;
+function renderToday(){let k=currentKey(),d=day(k);$('habits').innerHTML='';habits.forEach(([id,name,desc])=>{let row=document.createElement('label');row.className='habit';let cb=document.createElement('input');cb.type='checkbox';cb.checked=!!d.checks[id];cb.addEventListener('change',()=>{d.checks[id]=cb.checked;persist();renderToday();hero()});let txt=document.createElement('div');txt.innerHTML='<strong></strong><small></small>';txt.querySelector('strong').textContent=name;txt.querySelector('small').textContent=desc;row.append(cb,txt);$('habits').append(row)});let n=habits.filter(h=>d.checks[h[0]]).length;$('dayCount').textContent=n+' of 7 complete';setbar('dayBar',pct(n,7));$('todayReading').textContent=reading(k);document.querySelectorAll('[data-note]').forEach(el=>el.value=d.notes[el.dataset.note]||'')}
+$('dayPicker').value=(new Date().getFullYear()===2027)?keyDate(new Date()):'2027-01-01';$('dayPicker').addEventListener('change',renderToday);
+document.querySelectorAll('[data-note]').forEach(el=>el.addEventListener('input',()=>{day(currentKey()).notes[el.dataset.note]=el.value;persist()}));
+function renderMonths(){months.forEach((m,i)=>{let b=document.createElement('button');b.className='month';b.textContent=m.slice(0,3);b.addEventListener('click',()=>renderMonth(i));$('months').append(b)});renderMonth(0)}
+function renderMonth(i){document.querySelectorAll('.month').forEach((b,j)=>b.classList.toggle('active',i===j));$('monthReadings').innerHTML='<h2>'+months[i]+' 2027</h2><div class="muted">'+plan[i].length+' assigned chapters · one per day</div>';plan[i].forEach((r,j)=>{let k='2027-'+String(i+1).padStart(2,'0')+'-'+String(j+1).padStart(2,'0');let row=document.createElement('div');row.className='reading';let cb=document.createElement('input');cb.type='checkbox';cb.checked=!!(state.days[k]&&state.days[k].checks.bible);cb.addEventListener('change',()=>{day(k).checks.bible=cb.checked;persist();renderToday();hero();renderMonth(i)});let name=document.createElement('div');name.className='readname';name.innerHTML='<strong>Day '+(j+1)+'</strong><div class="muted"></div>';name.querySelector('.muted').textContent=r;let b=document.createElement('button');b.className='btn secondary';b.textContent='Log';b.addEventListener('click',()=>{$('dayPicker').value=k;renderToday();showTab('today')});row.append(cb,name,b);$('monthReadings').append(row)})}
+function renderGoals(){$('quarterGoals').innerHTML='';quarters.forEach((q,qi)=>{let wrap=document.createElement('div');wrap.style.marginTop='18px';wrap.innerHTML='<h2></h2><div class="muted"></div>';wrap.querySelector('h2').textContent=q[0];wrap.querySelector('.muted').textContent=q[1];q[2].forEach((goal,gi)=>{let id='q'+qi+'g'+gi,e=state.goals[id]||{progress:0,note:''},box=document.createElement('div');box.className='goal';let title=document.createElement('div');title.className='goal-title';title.textContent=goal;let value=document.createElement('div');value.className='muted';value.textContent=e.progress+'% complete';let range=document.createElement('input');range.type='range';range.min=0;range.max=100;range.step=5;range.value=e.progress;range.className='range';range.addEventListener('input',()=>{state.goals[id]=state.goals[id]||{note:''};state.goals[id].progress=+range.value;value.textContent=range.value+'% complete';persist();hero()});let note=document.createElement('input');note.type='text';note.placeholder='Notes or next action (optional)';note.value=e.note||'';note.addEventListener('input',()=>{state.goals[id]=state.goals[id]||{progress:0};state.goals[id].note=note.value;persist()});box.append(title,value,range,note);wrap.append(box)});$('quarterGoals').append(wrap)});$('areas').innerHTML='';areas.forEach((a,i)=>{let row=document.createElement('label');row.className='habit';let name=document.createElement('div');name.textContent=a;let sel=document.createElement('select');sel.style.width='90px';sel.innerHTML='<option value="">Rate</option>'+Array.from({length:10},(_,n)=>'<option value="'+(n+1)+'">'+(n+1)+'/10</option>').join('');sel.value=state.goals['area'+i]?.progress||'';sel.addEventListener('change',()=>{state.goals['area'+i]={progress:+sel.value,note:''};persist();hero()});row.append(name,sel);$('areas').append(row)})}
+function loadReview(){let k=$('reviewDate').value;if(!valid(k)){let d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-d.getDay());if(d.getFullYear()!==2027)d=new Date(2027,0,3);k=keyDate(d);$('reviewDate').value=k}let r=state.reviews[k]||{};document.querySelectorAll('[data-review]').forEach(el=>el.value=r[el.dataset.review]||'');weekTotals()}
+function weekTotals(){let k=$('reviewDate').value;if(!valid(k))return;let end=new Date(k+'T12:00:00'),start=new Date(end);start.setDate(start.getDate()-6);let c={};habits.forEach(h=>c[h[0]]=0);for(let i=0;i<7;i++){let d=new Date(start);d.setDate(start.getDate()+i);let v=state.days[keyDate(d)];if(v)habits.forEach(h=>{if(v.checks[h[0]])c[h[0]]++})}$('weekTotals').textContent='Last 7 days: Bible '+c.bible+'/7 · Prayer '+c.prayer+'/7 · Journaling '+c.journal+'/7 · Training '+c.training+'/7 · Family '+c.family+'/7'}
+$('reviewDate').addEventListener('change',loadReview);
+document.querySelectorAll('[data-review]').forEach(el=>el.addEventListener('input',()=>{let k=$('reviewDate').value;if(!valid(k))return;(state.reviews[k]||(state.reviews[k]={}))[el.dataset.review]=el.value;persist()}));
+$('saveReview').addEventListener('click',()=>{let k=$('reviewDate').value;if(!valid(k))return;let r=state.reviews[k]||{};document.querySelectorAll('[data-review]').forEach(el=>r[el.dataset.review]=el.value);r.saved=new Date().toISOString();state.reviews[k]=r;persist();$('reviewSaved').textContent='Review saved on this device.';dashboard();hero()});
+function dashboard(){let keys=Object.keys(state.days),done=0,total=keys.length*habits.length;keys.forEach(k=>habits.forEach(h=>{if(state.days[k].checks[h[0]])done++}));let vals=Object.values(state.goals).filter(x=>typeof x.progress==='number');$('statHabit').textContent=pct(done,total)+'%';$('statDays').textContent=keys.length;$('statGoals').textContent=vals.length?pct(vals.reduce((s,x)=>s+x.progress,0),vals.length)+'%':'0%';$('statReviews').textContent=Object.keys(state.reviews).length;$('monthly').innerHTML='';months.forEach((m,i)=>{let count=0,hit=0;Object.keys(state.days).filter(k=>+k.slice(5,7)===i+1).forEach(k=>habits.forEach(h=>{count++;if(state.days[k].checks[h[0]])hit++}));let p=pct(hit,count),row=document.createElement('div');row.style.margin='12px 0';row.innerHTML='<div style="display:flex;justify-content:space-between"><span>'+m+'</span><span class="muted">'+p+'%</span></div><div class="bar"><span style="width:'+p+'%"></span></div>';$('monthly').append(row)});$('areaBars').innerHTML='';areas.forEach((a,i)=>{let p=state.goals['area'+i]?.progress||0,row=document.createElement('div');row.style.margin='12px 0';row.innerHTML='<div style="display:flex;justify-content:space-between"><span>'+a+'</span><span class="muted">'+(p?p+'/10':'Not rated')+'</span></div><div class="bar"><span style="width:'+p*10+'%"></span></div>';$('areaBars').append(row)})}
+function hero(){let total=0,done=0;Object.values(state.days).forEach(d=>habits.forEach(h=>{total++;if(d.checks[h[0]])done++}));let goals=Object.values(state.goals).filter(x=>typeof x.progress==='number'),gp=goals.length?goals.reduce((s,x)=>s+x.progress,0)/(goals.length*100):0,p=Math.round((total?pct(done,total)/100:0)*80+gp*20);$('heroPct').textContent=p+'%';$('heroBar').style.width=p+'%'}
+document.querySelectorAll('[data-end]').forEach(el=>{el.value=state.end[el.dataset.end]||'';el.addEventListener('input',()=>{state.end[el.dataset.end]=el.value;persist()})});
+$('export').addEventListener('click',()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='2027-personal-development-backup.json';a.click();URL.revokeObjectURL(url);$('backupStatus').textContent='Backup downloaded.'});
+$('import').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let v=JSON.parse(await f.text());if(!v.days||!v.goals||!v.reviews)throw Error();state={days:v.days,goals:v.goals,reviews:v.reviews,end:v.end||{}};persist();renderToday();renderGoals();dashboard();hero();$('backupStatus').textContent='Backup restored.'}catch(err){$('backupStatus').textContent='That file does not look like a valid tracker backup.'}e.target.value=''});
+$('todayLabel').textContent=new Date().toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+renderToday();renderMonths();renderGoals();loadReview();dashboard();hero();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

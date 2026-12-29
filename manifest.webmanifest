@@ -1,0 +1,25 @@
+{
+  "name": "2027 Personal Development Tracker",
+  "short_name": "2027 Growth",
+  "description": "Track daily habits, Bible reading, quarterly goals and weekly reflections.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101a17",
+  "theme_color": "#182b25",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
